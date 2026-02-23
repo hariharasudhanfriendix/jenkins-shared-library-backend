@@ -10,8 +10,12 @@ def call() {
 
         sh """
             echo "\$DOCKER_PASSWORD" | docker login --username "\$DOCKER_USER" --password-stdin
-            docker build -t ${cfg.DOCKER_USER}/${cfg.IMAGE_NAME}:${cfg.IMAGE_TAG} .
-            docker push ${cfg.DOCKER_USER}/${cfg.IMAGE_NAME}:${cfg.IMAGE_TAG}
+            
+            docker build -t ${cfg.IMAGE_NAME}:${cfg.IMAGE_TAG} .
+            
+            docker tag ${cfg.IMAGE_NAME}:${cfg.IMAGE_TAG} \$DOCKER_USER/${cfg.IMAGE_NAME}:${cfg.IMAGE_TAG}
+            
+            docker push \$DOCKER_USER/${cfg.IMAGE_NAME}:${cfg.IMAGE_TAG}
         """
     }
 }
