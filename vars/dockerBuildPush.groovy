@@ -1,12 +1,16 @@
 def call() {
 
-    withCredentials([string(credentialsId: 'docker-pat', variable: 'DOCKER_PASSWORD')]) {
+    def cfg = config()
 
-        sh '''
-            echo "$DOCKER_PASSWORD" | docker login --username logicfocushub --password-stdin
-            docker build -t hps-ui:1.0 .
-            docker tag hps-ui:1.0 logicfocushub/hps-ui:1.0
-            docker push logicfocushub/hps-ui:1.0
-        '''
+    withCredentials([string(
+        credentialsId: 'Docker',
+        variable: 'DOCKER_PAT'
+    )]) {
+
+        sh """
+            echo "\$DOCKER_PAT" | docker login --username ${cfg.DOCKER_USER} --password-stdin
+            docker build -t ${cfg.DOCKER_USER}/${cfg.IMAGE_NAME}:${cfg.IMAGE_TAG} .
+            docker push ${cfg.DOCKER_USER}/${cfg.IMAGE_NAME}:${cfg.IMAGE_TAG}
+        """
     }
 }
