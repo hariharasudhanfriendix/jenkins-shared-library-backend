@@ -4,6 +4,7 @@ def call() {
 
     return [
         NAME    : pkg.name,
-        VERSION : pkg.version
+        VERSION : pkg.version,
+        GROUP   : pkg.group
     ]
 }
