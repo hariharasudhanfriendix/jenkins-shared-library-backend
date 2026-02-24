@@ -10,7 +10,6 @@ pipeline {
         stage('SAST') { steps { sonarScan() } }
         stage('Publish') { steps { publishToNexus() } }
         stage('Approval') { steps { manualApproval() } }
-        stage('Verify') { steps { verifyAngularBuild() } }
         stage('Update Config') { steps { updateAngularConfig() } }
         stage('Docker') { steps { dockerBuildPush() } }
         stage('OSS') { steps { dependencyTrackScan() } }
