@@ -1,6 +1,8 @@
 def call() {
 
     def cfg = config()
+    def pkg = getPackageInfo()
+
 
     withCredentials([usernamePassword(
         credentialsId: 'nexus31',
@@ -11,7 +13,7 @@ def call() {
         ssh """
         curl -u $NEXUS_USER:$NEXUS_PASS \
           --upload-file dist.zip \
-          http://${cfg.NEXUS_URL}/repository/${cfg.NEXUS_REPO}/hps-ui-2.0.0.zip
+          http://${cfg.NEXUS_URL}/repository/${cfg.NEXUS_REPO}/${pkg.NAME}-${pkg.VERSION}.zip
         """
     }
 }
