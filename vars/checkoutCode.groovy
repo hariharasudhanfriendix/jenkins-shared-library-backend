@@ -1,10 +1,13 @@
 def call() {
+
+    def cfg = config()
+
     checkout scmGit(
-        branches: [[name: 'main']],
+        branches: [[name: cfg.GIT_BRANCH]],
         extensions: [],
         userRemoteConfigs: [[
             credentialsId: 'app',
-            url: 'https://logicfocus.devops@bitbucket.org/logicfocus/hps-ui.git'
+            url: cfg.GIT_URL
         ]]
     )
 }
