@@ -6,6 +6,7 @@ pipeline {
     stages {
         stage('Checkout') { steps { checkoutCode() } }
         stage('Build') { steps { nodeBuild() } }
+        stage('getPackageInfo') { steps { getPackageInfo() } }
         stage('SAST') { steps { sonarScan() } }
         stage('Publish') { steps { publishToNexus() } }
         stage('Approval') { steps { manualApproval() } }
