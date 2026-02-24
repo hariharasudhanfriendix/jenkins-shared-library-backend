@@ -6,6 +6,6 @@ def call() {
         NEXUS_REPO  : "hps-ui",
         PROJECT_KEY : "hps-ui",
         GIT_URL     : "https://logicfocus.devops@bitbucket.org/logicfocus/hps-ui.git",
-        GIT_BRANCH  : "main"
+        GIT_BRANCH  : "master"
     ]
 }
