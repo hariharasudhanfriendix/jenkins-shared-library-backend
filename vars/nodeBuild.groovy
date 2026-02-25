@@ -9,6 +9,9 @@ def call() {
         npx cyclonedx-npm --package-lock-only --output-file bom.json
         exit 0
     '''
+    echo "Checking if bom.json was created..."
+    sh 'ls -la bom.json || echo "bom.json NOT found"'
+
 
     echo "Creating zip..."
     sh 'npm run build:zip'
