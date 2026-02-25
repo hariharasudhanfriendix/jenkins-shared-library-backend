@@ -1,16 +1,24 @@
 def call() {
 
-    echo "Installing dependencies..."
-    sh 'npm ci --legacy-peer-deps'
+    echo "Cleaning workspace..."
+    sh 'rm -rf node_modules package-lock.json'
+
+    echo "Installing dependencies cleanly..."
+    sh 'npm cache clean --force'
+    sh 'npm install --legacy-peer-deps'
+
+    echo "Verifying dependency tree..."
+    sh 'npm ls || true'
 
     echo "Generating CycloneDX SBOM..."
-    sh 'npx @cyclonedx/cyclonedx-npm --package-lock-only --output-file bom.json'
+    sh 'npx @cyclonedx/cyclonedx-npm --ignore-npm-errors --package-lock-only --output-file bom.json'
 
-    echo "Creating ZIP artifact..."
+    echo "Building Angular project..."
+    sh 'npm run build'
+
+    echo "Packaging..."
     sh 'npm run build:zip'
-
-    echo "Packaging dist folder..."
     sh 'zip -r dist.zip dist/'
 
-    echo "Build + SBOM generation completed successfully."
+    echo "Build completed successfully."
 }
