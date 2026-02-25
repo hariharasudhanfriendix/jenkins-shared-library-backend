@@ -6,7 +6,7 @@ def call() {
     sh 'npm install --legacy-peer-deps'
 
     echo "Generating SBOM..."
-    sh 'npx cyclonedx-npm --package-lock-only --output-file bom.json'
+    sh 'npm run sbom'
 
     echo "Creating zip..."
     sh 'npm run build:zip'
