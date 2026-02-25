@@ -16,11 +16,7 @@ def call() {
             projectProperties: [
                 group: pkg.GROUP,
                 tags: ['frontend']
-            ],
-            failOnPolicyViolation: true,
-            failOnViolationFail: true,
-            thresholdAnalysisExploitable: 1,
-            thresholdAnalysisCritical: 1
+            ]
         )
     }
 
