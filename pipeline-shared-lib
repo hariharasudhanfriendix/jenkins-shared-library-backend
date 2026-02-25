@@ -4,14 +4,59 @@ pipeline {
     agent { label 'master' }
 
     stages {
-        stage('Checkout') { steps { checkoutCode() } }
-        stage('Build') { steps { nodeBuild() } }
-        stage('getPackageInfo') { steps { getPackageInfo() } }
-        stage('SAST') { steps { sonarScan() } }
-        stage('Publish') { steps { publishToNexus() } }
-        stage('Approval') { steps { manualApproval() } }
-        stage('Update Config') { steps { updateAngularConfig() } }
-        stage('Docker') { steps { dockerBuildPush() } }
-        stage('OSS') { steps { dependencyTrackScan() } }
+
+        stage('Clean Workspace') {
+            steps {
+                deleteDir()
+            }
+        }
+
+        stage('Checkout') {
+            steps {
+                checkoutCode()
+            }
+        }
+
+        stage('Build') {
+            steps {
+                nodeBuild()
+            }
+        }
+
+        stage('SAST - SonarQube') {
+            steps {
+                sonarScan()
+            }
+        }
+
+        stage('Publish Artifact') {
+            steps {
+                publishToNexus()
+            }
+        }
+
+        stage('Manual Approval') {
+            steps {
+                manualApproval()
+            }
+        }
+
+        stage('Update Angular Config') {
+            steps {
+                updateAngularConfig()
+            }
+        }
+
+        stage('Docker Build & Push') {
+            steps {
+                dockerBuildPush()
+            }
+        }
+
+        stage('OSS - DependencyTrack') {
+            steps {
+                dependencyTrackScan()
+            }
+        }
     }
 }
