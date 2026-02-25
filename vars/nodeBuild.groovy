@@ -5,7 +5,7 @@ def call() {
     sh 'npm install --save-dev @cyclonedx/cyclonedx-npm --legacy-peer-deps'
 
     echo "Installing dependencies (deterministic)..."
-    sh 'npm ci --legacy-peer-deps'
+    sh 'npm install --legacy-peer-deps'
     
 
 
