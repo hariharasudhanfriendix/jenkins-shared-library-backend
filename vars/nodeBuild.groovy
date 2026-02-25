@@ -3,9 +3,6 @@ def call() {
     echo "Installing dependencies..."
     sh 'npm install --legacy-peer-deps'
 
-    echo "Installing CycloneDX..."
-    sh 'npm install --save-dev @cyclonedx/cyclonedx-npm --legacy-peer-deps'
-
     echo "Generating SBOM..."
     sh 'npm run sbom'
 
