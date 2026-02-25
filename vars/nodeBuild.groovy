@@ -6,9 +6,6 @@ def call() {
     echo "Installing dependencies (deterministic)..."
     sh 'npm ci --legacy-peer-deps'
 
-    echo "Installing CycloneDX tool..."
-    sh 'npm install -g @cyclonedx/cyclonedx-npm'
-
     echo "Generating SBOM..."
     sh 'npm run sbom'
 
