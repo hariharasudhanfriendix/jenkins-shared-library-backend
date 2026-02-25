@@ -1,7 +1,6 @@
 def call() {
     
     sh 'rm -rf node_modules package-lock.json'
-    sh 'npm cache clean --force'
 
     echo "Installing dependencies..."
     sh 'npm install --legacy-peer-deps'
