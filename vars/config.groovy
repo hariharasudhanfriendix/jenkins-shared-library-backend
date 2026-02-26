@@ -1,11 +1,11 @@
 def call() {
     return [
-        IMAGE_NAME  : params.IMAGE_NAME,
-        IMAGE_TAG   : params.IMAGE_TAG,
-        NEXUS_URL   : params.NEXUS_URL,
-        NEXUS_REPO  : params.NEXUS_REPO,
-        PROJECT_KEY : params.PROJECT_KEY,
+        IMAGE_NAME  : "hps-ui",
+        IMAGE_TAG   : "1.1",
+        NEXUS_URL   : "192.168.1.162:8081",
+        NEXUS_REPO  : "hps-ui",
+        PROJECT_KEY : "hps-ui",
         GIT_URL     : "https://logicfocus.devops@bitbucket.org/logicfocus/hps-ui.git",
-        GIT_BRANCH  : params.GIT_BRANCH
+        GIT_BRANCH  : "master"
     ]
 }
