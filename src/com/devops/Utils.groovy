@@ -1,4 +1,4 @@
-package com.logicfocus.devops
+package com.devops
 
 class Utils implements Serializable {
 
