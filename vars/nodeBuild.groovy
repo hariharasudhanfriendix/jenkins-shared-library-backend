@@ -1,5 +1,7 @@
 def call() {
 
+    sh 'rm -rf node_modules'
+
     echo "Installing dependencies..."
     sh 'npm ci --legacy-peer-deps'
 
