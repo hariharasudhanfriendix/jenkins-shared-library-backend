@@ -14,7 +14,7 @@ pipeline {
         stage('Print Parameters') {
             steps {
                 script {
-                    def cfg = config(params)
+                    def cfg = config()
 
                     echo "========== BUILD PARAMETERS =========="
                     echo "IMAGE_NAME  : ${cfg.IMAGE_NAME}"
