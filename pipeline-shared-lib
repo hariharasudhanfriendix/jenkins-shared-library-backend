@@ -35,6 +35,12 @@ pipeline {
             }
         }
 
+        stage('Commit Report') {
+            steps {
+                commitReport()
+            }
+        }
+
         stage('Manual Approval') {
             steps {
                 manualApproval()
