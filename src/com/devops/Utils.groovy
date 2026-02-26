@@ -9,10 +9,12 @@ class Utils implements Serializable {
             email   : script.sh(script: "git log -1 --pretty=format:%ae", returnStdout: true).trim(),
             date    : script.sh(script: "git log -1 --pretty=format:%ad --date=short", returnStdout: true).trim(),
             message : script.sh(script: "git log -1 --pretty=format:%s", returnStdout: true).trim(),
-            branch  : script.sh(
-                script: 'git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --abbrev-ref HEAD || echo unknown',
-                returnStdout: true
-            ).trim()
+            branch  : script.env.GIT_BRANCH?.replaceAll('^origin/', '') 
+                        ?: script.env.BRANCH_NAME 
+                        ?: script.sh(
+                            script: "git name-rev --name-only HEAD | sed 's|remotes/origin/||'",
+                            returnStdout: true
+                        ).trim()
         ]
     }
 }
