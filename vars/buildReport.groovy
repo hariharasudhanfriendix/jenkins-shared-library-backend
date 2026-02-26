@@ -52,7 +52,5 @@ Build Time    : ${new Date()}
     writeFile file: 'BuildDetails.json', text: groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(buildDetail))
 
     // Archive both files
-    def txtFile = "build-report-${env.BUILD_NUMBER}.txt"
-    writeFile file: txtFile, text: report
     archiveArtifacts artifacts: "BuildDetails.json, ${txtFile}", fingerprint: true
 }
