@@ -11,24 +11,6 @@ pipeline {
             }
         }
 
-        stage('Print Parameters') {
-            steps {
-                script {
-                    def cfg = config()
-
-                    echo "========== BUILD PARAMETERS =========="
-                    echo "IMAGE_NAME  : ${cfg.IMAGE_NAME}"
-                    echo "IMAGE_TAG   : ${cfg.IMAGE_TAG}"
-                    echo "NEXUS_URL   : ${cfg.NEXUS_URL}"
-                    echo "NEXUS_REPO  : ${cfg.NEXUS_REPO}"
-                    echo "PROJECT_KEY : ${cfg.PROJECT_KEY}"
-                    echo "GIT_URL     : ${cfg.GIT_URL}"
-                    echo "GIT_BRANCH  : ${cfg.GIT_BRANCH}"
-                    echo "======================================"
-                }
-            }
-        }
-
         stage('Checkout') {
             steps {
                 checkoutCode()
@@ -52,7 +34,13 @@ pipeline {
                 publishToNexus()
             }
         }
-
+        
+        stage('Build Report') {
+            steps {
+                buildReport()
+            }
+        }
+        
         stage('Commit Report') {
             steps {
                 commitReport()
