@@ -3,7 +3,7 @@ def call() {
     sh 'rm -rf node_modules package-lock.json'
 
     echo "Installing dependencies..."
-    sh 'npm ci --legacy-peer-deps'
+    sh 'npm install --legacy-peer-deps'
 
     echo "Generating SBOM..."
     sh 'npm run sbom'
