@@ -11,7 +11,7 @@ Application Commit Report
 ========================================
 Application : ${pkg.name}
 Version     : ${pkg.version}
-Branch      : ${env.BRANCH_NAME}
+Branch      : ${commitInfo.branch}
 Commit ID   : ${commitInfo.commit}
 Author      : ${commitInfo.author}
 Email       : ${commitInfo.email}
