@@ -2,12 +2,13 @@ def call() {
 
     def cfg = config()
 
-    checkout scmGit(
-        branches: [[name: cfg.GIT_BRANCH]],
-        extensions: [],
+    checkout([
+        $class: 'GitSCM',
+        branches: [[name: "*/${cfg.GIT_BRANCH}"]],
         userRemoteConfigs: [[
             credentialsId: 'app',
             url: cfg.GIT_URL
-        ]]
-    )
+        ]],
+        extensions: []
+    ])
 }
