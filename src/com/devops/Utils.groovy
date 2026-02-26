@@ -12,6 +12,7 @@ class Utils implements Serializable {
             branch  : script.sh(
                 script: '''
                     branch=$(git symbolic-ref --short HEAD 2>/dev/null || git describe --all --exact-match HEAD 2>/dev/null || echo "unknown")
+                    branch=$(echo "$branch" | sed 's|remotes/origin/||')
                     echo "$branch"
                 ''',
                 returnStdout: true
