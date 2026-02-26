@@ -52,5 +52,5 @@ Build Time    : ${new Date()}
     writeFile file: 'BuildDetails.json', text: groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(buildDetail))
 
     // Archive both files
-    archiveArtifacts artifacts: "BuildDetails.json, ${txtFile}", fingerprint: true
+    archiveArtifacts artifacts: "BuildDetails.json , fingerprint: true
 }
