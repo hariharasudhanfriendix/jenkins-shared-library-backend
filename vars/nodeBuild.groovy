@@ -1,6 +1,6 @@
 def call() {
 
-    sh 'rm -rf node_modules'
+    sh 'rm -rf node_modules package-lock.json'
 
     echo "Installing dependencies..."
     sh 'npm ci --legacy-peer-deps'
