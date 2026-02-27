@@ -8,7 +8,7 @@ def call() {
 
         //  Upload Application SBOM
         dependencyTrackPublisher(
-            artifact: 'app-sbom.json',
+            artifact: "${env.WORKSPACE}/app-sbom.json",
             projectName: pkg.NAME,
             projectVersion: pkg.VERSION,
             synchronous: true,
@@ -22,7 +22,7 @@ def call() {
 
         // Upload Docker Image SBOM
         dependencyTrackPublisher(
-            artifact: 'image-sbom.json',
+            artifact: "${env.WORKSPACE}/image-sbom.json",
             projectName: "${pkg.NAME}-image",
             projectVersion: pkg.VERSION,
             synchronous: true,
