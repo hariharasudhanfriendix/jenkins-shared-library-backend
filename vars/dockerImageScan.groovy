@@ -7,11 +7,11 @@ def call() {
         trivy image \
         --severity HIGH,CRITICAL \
         --format json \
-        --output trivy-report.json \
+        --output Trivy_Vulnerability_Report.json \
         --no-progress \
         ${image}
     """
-    archiveArtifacts artifacts: 'trivy-report.json', fingerprint: true
+    archiveArtifacts artifacts: 'Trivy_Vulnerability_Report.json', fingerprint: true
 
     sh """
         trivy image \
@@ -26,8 +26,9 @@ def call() {
     sh """
         trivy image \
         --format cyclonedx \
-        --output image-sbom.json \
+        --output Docker_SBOM_Report.json \
         --no-progress \
         ${image}
     """
+    archiveArtifacts artifacts: 'Docker_SBOM_Report.json', fingerprint: true
 }
