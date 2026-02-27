@@ -20,7 +20,7 @@ def call() {
         --no-progress \
         ${image} || true
     """
-    // 📦 Generate Docker CycloneDX SBOM
+    // Generate Docker CycloneDX SBOM
 
     echo "Generating Docker SBOM..."
     sh """
