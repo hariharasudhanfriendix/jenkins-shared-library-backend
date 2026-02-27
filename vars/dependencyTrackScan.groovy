@@ -7,7 +7,7 @@ def call() {
     withCredentials([string(credentialsId: 'dep', variable: "DEP_API_KEY")]) {
 
         dependencyTrackPublisher(
-            artifact: 'bom.json',
+            artifact: 'app-sbom.json',
             projectName: pkg.NAME,
             projectVersion: pkg.VERSION,
             synchronous: true,
