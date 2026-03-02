@@ -2,7 +2,6 @@ def call() {
 
     def cfg = config()
 
-    stage('Build using Dependency Repo') {
         sh 'chmod +x gradlew'
         withCredentials([usernamePassword(
             credentialsId: 'nexus31',
@@ -17,5 +16,4 @@ def call() {
                     --refresh-dependencies -x test
             """
         }
-    }
 }
