@@ -1,5 +1,7 @@
 def call(Map config = [:]) {
 
+    def cfg = config()
+
     sh 'chmod +x gradlew'
 
     withCredentials([usernamePassword(
@@ -10,7 +12,7 @@ def call(Map config = [:]) {
 
         sh """
            ./gradlew clean build \
-            -PnexusURL=${config.nexusUrl} \
+            -PnexusURL=${cfg.NEXUS_URL} \
             -PnexusUsername=${nexusUsername} \
             -PnexusPassword=${nexusPassword} \
             --refresh-dependencies -x test
