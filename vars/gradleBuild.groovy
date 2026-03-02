@@ -6,14 +6,14 @@ def call() {
         sh 'chmod +x gradlew'
         withCredentials([usernamePassword(
             credentialsId: 'nexus31',
-            usernameVariable: 'NEXUS_USER',
-            passwordVariable: 'NEXUS_PASS'
+            usernameVariable: 'nexusUsername',
+            passwordVariable: 'nexusPassword'
         )]) {
             sh """
                 ./gradlew clean build \
                     -PnexusURL=${cfg.NEXUS_URL} \
-                    -PnexusUsername=\${NEXUS_USER} \
-                    -PnexusPassword=\${NEXUS_PASS} \
+                    -PnexusUsername=\${nexusUsername} \
+                    -PnexusPassword=\${nexusPassword} \
                     --refresh-dependencies -x test
             """
         }
