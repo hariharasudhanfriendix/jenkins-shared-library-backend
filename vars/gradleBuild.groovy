@@ -1,4 +1,4 @@
-def call(Map config = [:]) {
+def call() {
 
     def cfg = config()
 
@@ -6,15 +6,15 @@ def call(Map config = [:]) {
 
     withCredentials([usernamePassword(
         credentialsId: 'nexus31',
-        usernameVariable: 'nexusUsername',
-        passwordVariable: 'nexusPassword'
+        usernameVariable: 'NEXUS_USER',
+        passwordVariable: 'NEXUS_PASS'
     )]) {
 
         sh """
            ./gradlew clean build \
             -PnexusURL=${cfg.NEXUS_URL} \
-            -PnexusUsername=${nexusUsername} \
-            -PnexusPassword=${nexusPassword} \
+            -PnexusUsername=\$NEXUS_USER \
+            -PnexusPassword=\$NEXUS_PASS \
             --refresh-dependencies -x test
         """
     }
