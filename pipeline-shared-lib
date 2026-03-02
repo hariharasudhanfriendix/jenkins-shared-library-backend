@@ -1,4 +1,4 @@
-@Library('devops-shared-lib') _
+@Library('jenkins-shared-library-backend') _
 
 pipeline {
     agent { label 'master' }
