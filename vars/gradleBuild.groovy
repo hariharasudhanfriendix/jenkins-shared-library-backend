@@ -3,7 +3,7 @@ def call(Map config = [:]) {
     sh 'chmod +x gradlew'
 
     withCredentials([usernamePassword(
-        credentialsId: config.nexusCreds,
+        credentialsId: 'nexus31',
         usernameVariable: 'nexusUsername',
         passwordVariable: 'nexusPassword'
     )]) {
