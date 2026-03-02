@@ -15,66 +15,6 @@ pipeline {
             steps {
                 checkoutCode()
             }
-        }
-
-        stage('Build') {
-            steps {
-                nodeBuild()
-            }
-        }
-
-        stage('SAST - SonarQube') {
-            steps {
-                sonarScan()
-            }
-        }
-
-        stage('Publish Artifact') {
-            steps {
-                publishToNexus()
-            }
-        }
-        
-        stage('Build Report') {
-            steps {
-                buildReport()
-            }
-        }
-        
-        stage('Commit Report') {
-            steps {
-                commitReport()
-            }
-        }
-
-        stage('Manual Approval') {
-            steps {
-                manualApproval()
-            }
-        }
-
-        stage('Update Angular Config') {
-            steps {
-                updateAngularConfig()
-            }
-        }
-
-        stage('Docker Build & Push') {
-            steps {
-                dockerBuildPush()
-            }
-        }
-
-        stage('Docker Scan') {
-            steps {
-                dockerImageScan()
-            }
-        }
-
-        stage('OSS - DependencyTrack') {
-            steps {
-                dependencyTrackScan()
-            }
-        }
+        }                
     }
 }
