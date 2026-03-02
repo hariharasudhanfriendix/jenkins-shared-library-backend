@@ -4,17 +4,10 @@ pipeline {
     agent { label 'master' }
 
     environment {
-        JAVA_HOME = tool name: 'java-17', type: 'jdk'
-        SCANNER_HOME = tool 'SonarQubeScanner'
-        SONAR_HOST_URL = 'http://192.168.1.170:9000'
-        SONAR_AUTH_TOKEN = 'lf@2022'
         NEXUS_URL= 'http://192.168.1.162:8081'
         NEXUS_REPO= 'homeplus-microservices'
         NEXUS_USER= 'admin'
         NEXUS_PASSWORD= 'lf@2024'
-        DEP_REPO_URL = 'http://192.168.1.162:8081/repository/homeplus-microservices'
-        ARTIFACT_REPO_URL = 'http://192.168.1.162:8081/repository/hps'
-        DOCKER_REGISTRY = 'logicfocushub'
     }
 
     stages {
