@@ -11,8 +11,8 @@ def call() {
             chmod +x gradlew
             ./gradlew clean build \
                 -PnexusURL=${cfg.NEXUS_URL} \
-                -PnexusUsername=\${nexusUsername} \
-                -PnexusPassword=\${nexusPassword} \
+                -PnexusUsername=${nexusUsername} \
+                -PnexusPassword=${nexusPassword} \
                 --refresh-dependencies -x test
         """
     }
