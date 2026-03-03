@@ -3,7 +3,7 @@ def call() {
     def scannerHome = tool 'SonarQubeScanner'
     def javaHome = tool name: 'java-17', type: 'jdk'
 
-    withSonarQubeEnv('sonar_1') {
+    withSonarQubeEnv('Sonarqube') {
         sh """
             export JAVA_HOME=${javaHome}
             export PATH=\$JAVA_HOME/bin:\$PATH
