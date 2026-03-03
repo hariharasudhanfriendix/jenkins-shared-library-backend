@@ -17,4 +17,6 @@ def call() {
                 """
             }
         }
+        echo "Archiving artifact..."
+        archiveArtifacts artifacts: 'build/libs/*.jar', fingerprint: true
 }
