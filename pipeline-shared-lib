@@ -20,6 +20,11 @@ pipeline {
             steps {
                 gradleBuild()
             }
+        }
+        stage('Extract Artifact Details') {
+            steps {
+                extractArtifactDetails()
+            }
         }                 
     }
 }
