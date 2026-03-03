@@ -6,6 +6,8 @@ def call() {
         NEXUS_REPO  : params.NEXUS_REPO,
         PROJECT_KEY : params.PROJECT_KEY,
         GIT_URL     : params.GIT_URL,
-        GIT_BRANCH  : params.GIT_BRANCH
+        GIT_BRANCH  : params.GIT_BRANCH,
+        NEXUS_BUILD_REPO : params.NEXUS_BUILD_REPO
+
     ]
 }
