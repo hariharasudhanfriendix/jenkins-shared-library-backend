@@ -10,7 +10,7 @@ def call() {
         )]) {
             withEnv([
                 "NEXUS_URL=${cfg.NEXUS_URL}",
-                "NEXUS_REPO=${cfg.NEXUS_REPO}"    
+                "NEXUS_REPO=${cfg.BUILD_ARTIFACT_REPO}"    
             ]) {
                 sh """
                     ./gradlew clean build --refresh-dependencies -x test
