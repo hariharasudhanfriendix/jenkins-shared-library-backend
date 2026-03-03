@@ -25,6 +25,11 @@ pipeline {
             steps {
                 extractArtifactDetails()
             }
-        }                 
+        }
+        stage('Extract Artifact Details') {
+            steps {
+                sonarScan()
+            }
+        }                        
     }
 }
