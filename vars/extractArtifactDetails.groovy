@@ -41,5 +41,5 @@ def call() {
     echo "Group        : ${env.ARTIFACT_GROUP}"
     echo "Version      : ${env.ARTIFACT_VERSION}"
     echo "Maven Path   : ${env.MAVEN_ARTIFACT_PATH}"
-    echo "Jar Name     : ${env.JAR_FILE_NAME}"
+    echo "JAR file     : ${env.JAR_FILE_NAME}"
 }
