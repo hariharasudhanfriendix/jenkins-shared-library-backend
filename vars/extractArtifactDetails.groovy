@@ -1,6 +1,6 @@
 def call() {
 
-    // Get group silently
+    // 1️⃣ Get group
     env.ARTIFACT_GROUP = sh(
         script: '''
             set +x
@@ -9,32 +9,37 @@ def call() {
         returnStdout: true
     ).trim()
 
-    // Get real jar file silently
-    def jarFile = sh(
+    // 2️⃣ Detect actual JAR file (ignore -plain)
+    def jarFiles = sh(
         script: '''
             set +x
-            ls build/libs/*.jar | grep -v plain | head -1 | xargs -n1 basename
+            ls build/libs/*.jar | grep -v plain
         ''',
         returnStdout: true
-    ).trim()
+    ).trim().split("\n")
+
+    env.JAR_FILE = jarFiles[0].trim()
+    env.JAR_FILE_NAME = env.JAR_FILE.tokenize('/').last()
 
     // Remove .jar
-    jarFile = jarFile.replace(".jar", "")
+    def jarBase = env.JAR_FILE_NAME.replace(".jar", "")
 
     // Remove -SNAPSHOT
-    jarFile = jarFile.replace("-SNAPSHOT", "")
+    jarBase = jarBase.replace("-SNAPSHOT", "")
 
-    def lastDash = jarFile.lastIndexOf("-")
+    def lastDash = jarBase.lastIndexOf("-")
 
-    env.ARTIFACT_NAME = jarFile.substring(0, lastDash)
-    env.ARTIFACT_VERSION = jarFile.substring(lastDash + 1)
+    env.ARTIFACT_NAME = jarBase.substring(0, lastDash)
+    env.ARTIFACT_VERSION = jarBase.substring(lastDash + 1)
 
     env.GROUP_PATH = env.ARTIFACT_GROUP.replace(".", "/")
     env.MAVEN_ARTIFACT_PATH =
         "${env.GROUP_PATH}/${env.ARTIFACT_NAME}/${env.ARTIFACT_VERSION}"
 
-    echo "Name       : ${env.ARTIFACT_NAME}"
-    echo "Group      : ${env.ARTIFACT_GROUP}"
-    echo "Version    : ${env.ARTIFACT_VERSION}"
-    echo "Maven Path : ${env.MAVEN_ARTIFACT_PATH}"
+    
+    echo "Name         : ${env.ARTIFACT_NAME}"
+    echo "Group        : ${env.ARTIFACT_GROUP}"
+    echo "Version      : ${env.ARTIFACT_VERSION}"
+    echo "Maven Path   : ${env.MAVEN_ARTIFACT_PATH}"
+    echo "Jar Name     : ${env.JAR_FILE_NAME}"
 }
