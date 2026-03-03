@@ -2,6 +2,8 @@ def call() {
 
     def cfg = config()
 
+    echo "Nexus URL: ${cfg.NEXUS.URL}"
+
     def uploadUrl =
         "${cfg.NEXUS.URL}/repository/${cfg.NEXUS.REPO}/${env.MAVEN_ARTIFACT_PATH}/${env.JAR_FILE_NAME}"
 
