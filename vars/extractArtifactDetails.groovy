@@ -24,7 +24,10 @@ def call() {
     env.ARTIFACT_NAME = jarFile.substring(0, lastDash)
     env.ARTIFACT_VERSION = jarFile.substring(lastDash + 1)
 
+    env.GROUP_PATH = env.ARTIFACT_GROUP.replace(".", "/")
+
     echo "Name    : ${env.ARTIFACT_NAME}"
     echo "Group   : ${env.ARTIFACT_GROUP}"
     echo "Version : ${env.ARTIFACT_VERSION}"
+    echo "${env.GROUP_PATH}/${env.ARTIFACT_NAME}/${env.ARTIFACT_VERSION}"
 }
