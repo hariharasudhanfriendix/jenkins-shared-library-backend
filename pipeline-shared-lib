@@ -27,6 +27,9 @@ pipeline {
             }
         }
         stage('SonarScan') {
+            tools {
+                jdk 'java-17'
+            }
             steps {
                 sonarScan()
             }
