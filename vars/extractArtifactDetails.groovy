@@ -1,6 +1,6 @@
 def call() {
 
-    // 1️⃣ Get group
+    //  Get group
     env.ARTIFACT_GROUP = sh(
         script: '''
             set +x
@@ -9,7 +9,7 @@ def call() {
         returnStdout: true
     ).trim()
 
-    // 2️⃣ Detect actual JAR file (ignore -plain)
+    //  Detect actual JAR file (ignore -plain)
     def jarFiles = sh(
         script: '''
             set +x
