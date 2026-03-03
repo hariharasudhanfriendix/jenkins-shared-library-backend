@@ -7,7 +7,7 @@ def call() {
     withCredentials([usernamePassword(
         credentialsId: 'nexus31',
         usernameVariable: 'NEXUS_USER',
-        passwordVariable: 'NEXUS_PASS'
+        passwordVariable: 'NEXUS_PASSWORD'
     )]) {
 
         withEnv([
