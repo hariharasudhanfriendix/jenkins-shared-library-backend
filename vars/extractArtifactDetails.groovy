@@ -26,8 +26,11 @@ def call() {
 
     env.GROUP_PATH = env.ARTIFACT_GROUP.replace(".", "/")
 
+    env.MAVEN_ARTIFACT_PATH = "${env.GROUP_PATH}/${env.ARTIFACT_NAME}/${env.ARTIFACT_VERSION}"
+
+
     echo "Name    : ${env.ARTIFACT_NAME}"
     echo "Group   : ${env.ARTIFACT_GROUP}"
     echo "Version : ${env.ARTIFACT_VERSION}"
-    echo "${env.GROUP_PATH}/${env.ARTIFACT_NAME}/${env.ARTIFACT_VERSION}"
+    echo "Maven Path : ${env.MAVEN_ARTIFACT_PATH}"
 }
