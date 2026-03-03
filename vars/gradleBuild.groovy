@@ -7,5 +7,4 @@ def call() {
         ./gradlew clean build \
         --refresh-dependencies -x test 
     """
-    }
 }
