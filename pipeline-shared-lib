@@ -16,20 +16,29 @@ pipeline {
                 checkoutCode()
             }
         }
+
         stage('Build') {
             steps {
                 gradleBuild()
             }
         }
+
         stage('Extract Artifact Details') {
             steps {
                 extractArtifactDetails()
             }
         }
+
         stage('SonarScan') {
             steps {
                 sonarScan()
             }
-        }                        
+        }
+        
+        stage('publishToNexus') {
+            steps {
+                publishToNexus()
+            }
+        }        
     }
 }
