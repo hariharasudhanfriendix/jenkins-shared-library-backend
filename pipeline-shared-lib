@@ -56,6 +56,23 @@ pipeline {
             steps {
                 publishToNexus()
             }
+        }
+        stage('Build Report') {
+            steps {
+                buildReport()
+            }
+        }
+        
+        stage('Commit Report') {
+            steps {
+                commitReport()
+            }
+        }
+
+        stage('Manual Approval') {
+            steps {
+                manualApproval()
+            }
         }        
     }
 }
