@@ -2,13 +2,11 @@ def call() {
 
     def cfg = config()
 
-    echo "Nexus URL: ${cfg.NEXUS.URL}"
-
     def uploadUrl =
-        "${cfg.NEXUS.URL}/repository/${cfg.NEXUS.REPO}/${env.MAVEN_ARTIFACT_PATH}/${env.JAR_FILE_NAME}"
+        "${cfg.NEXUS_URL}/repository/${cfg.BUILD_ARTIFACT_REPO}/${env.MAVEN_ARTIFACT_PATH}/${env.JAR_FILE_NAME}"
 
     def jarFile =
-        "build/libs/${env.JAR_FILE_NAME}"
+        "build/libs/${env.JAR_FILE_NAME}"    
 
     withCredentials([usernamePassword(
         credentialsId: 'nexus31',
