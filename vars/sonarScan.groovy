@@ -1,13 +1,12 @@
 def call() {
 
+    // Ensure JDK tool is available
     def scannerHome = tool 'SonarQubeScanner'
 
-    def cfg = config()
-
-    withSonarQubeEnv('sonar_1') {
+    withSonarQubeEnv('Sonar') {
         sh """
             ${scannerHome}/bin/sonar-scanner \
-            -Dsonar.projectKey=${cfg.PROJECT_KEY} \
+            -Dsonar.projectKey=${env.ARTIFACT_NAME} \
             -Dsonar.sources=src \
             -Dsonar.java.binaries=.
         """
