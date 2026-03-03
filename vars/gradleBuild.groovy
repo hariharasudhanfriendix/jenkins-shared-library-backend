@@ -4,7 +4,7 @@ def call() {
 
         sh 'chmod +x gradlew'
         withCredentials([usernamePassword(
-            credentialsId: 'nexus31',
+            credentialsId: 'Nexus',
             usernameVariable: 'NEXUS_USER',
             passwordVariable: 'NEXUS_PASSWORD'
         )]) {
