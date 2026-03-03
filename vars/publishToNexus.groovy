@@ -1,7 +1,12 @@
 def call() {
 
     def cfg = config()
-    def pkg = getPackageInfo()
+
+    def uploadUrl =
+        "${cfg.NEXUS.URL}/repository/${cfg.NEXUS.REPO}/${env.MAVEN_ARTIFACT_PATH}/${env.JAR_FILE_NAME}"
+
+    def jarFile =
+        "build/libs/${env.JAR_FILE_NAME}"
 
     withCredentials([usernamePassword(
         credentialsId: 'nexus31',
@@ -10,9 +15,12 @@ def call() {
     )]) {
 
         sh """
-            curl -u \$NEXUS_USER:\$NEXUS_PASS \
-            --upload-file dist.zip \
-            http://${cfg.NEXUS_URL}/repository/${cfg.NEXUS_REPO}/${pkg.NAME}-${pkg.VERSION}.zip
+            set +x
+            curl --fail -u \$NEXUS_USER:\$NEXUS_PASS \
+                 --upload-file ${jarFile} \
+                 ${uploadUrl}
         """
     }
+
+    echo "Uploaded successfully to: ${uploadUrl}"
 }
