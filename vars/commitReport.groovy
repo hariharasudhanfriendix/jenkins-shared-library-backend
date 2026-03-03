@@ -1,16 +1,16 @@
 import com.devops.Utils
+import groovy.json.JsonOutput
 
 def call() {
 
-    def pkg = readJSON file: 'package.json'
     def commitInfo = Utils.getCommitDetails(this)
 
     def report = """
 ========================================
 Application Commit Report
 ========================================
-Application : ${pkg.name}
-Version     : ${pkg.version}
+Application : ${env.ARTIFACT_NAME}
+Version     : ${env.ARTIFACT_VERSION}
 Branch      : ${commitInfo.branch}
 Commit ID   : ${commitInfo.commit}
 Author      : ${commitInfo.author}
@@ -23,8 +23,8 @@ Message     : ${commitInfo.message}
     echo report
 
     def commitDetail = [
-        application : pkg.name,
-        version     : pkg.version,
+        application : env.ARTIFACT_NAME,
+        version     : env.ARTIFACT_VERSION,
         branch      : commitInfo.branch,
         commit      : commitInfo.commit,
         author      : commitInfo.author,
@@ -33,8 +33,11 @@ Message     : ${commitInfo.message}
         message     : commitInfo.message
     ]
 
-    // Write file
-    writeFile file: 'CommitDetails.json', text: groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(commitDetail))
+    // Write JSON file
+    writeFile(
+        file: 'CommitDetails.json',
+        text: JsonOutput.prettyPrint(JsonOutput.toJson(commitDetail))
+    )
 
     // Archive file
     archiveArtifacts artifacts: 'CommitDetails.json', followSymlinks: false
