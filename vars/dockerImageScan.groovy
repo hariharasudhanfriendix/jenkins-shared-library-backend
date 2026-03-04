@@ -1,6 +1,8 @@
 def call() {
 
-    def image = "${env.ARTIFACT_NAME}:${env.ARTIFACT_VERSION}"
+    def cfg = config()
+
+    def image = "${cfg.DOCKER_REGISTRY}/${env.ARTIFACT_NAME}:${env.ARTIFACT_VERSION}"
 
     echo "Scanning Docker Image: ${image}"
 
