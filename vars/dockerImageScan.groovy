@@ -21,7 +21,7 @@ def call() {
     archiveArtifacts artifacts: 'Trivy_Vulnerability_Report.json', fingerprint: true
 
 
-    // Fail pipeline if CRITICAL vulnerabilities exist
+    // Fail pipeline if critical vulnerabilities exist
     sh """
         trivy image \
         --scanners vuln \
@@ -34,11 +34,12 @@ def call() {
 
     echo "Generating Docker SBOM..."
 
-    // Docker CycloneDX SBOM
+    // CycloneDX SBOM (DependencyTrack compatible)
     sh """
         set +x
         trivy image \
         --scanners vuln \
+        --pkg-types os,library \
         --format cyclonedx \
         --output Docker_SBOM_Report.json \
         --skip-version-check \
