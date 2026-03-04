@@ -77,6 +77,11 @@ pipeline {
             steps {
                 dockerBuildPush()
             }
+        }
+        stage('Docker Scan') {
+            steps {
+                dockerImageScan()
+            }
         }        
     }
 }
