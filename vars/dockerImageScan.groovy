@@ -1,7 +1,6 @@
 def call() {
 
     def cfg = config()
-
     def image = "${cfg.DOCKER_REGISTRY}/${env.ARTIFACT_NAME}:${env.ARTIFACT_VERSION}"
 
     echo "Scanning Docker Image: ${image}"
@@ -14,6 +13,7 @@ def call() {
         --severity HIGH,CRITICAL \
         --format json \
         --output Trivy_Vulnerability_Report.json \
+        --skip-version-check \
         --no-progress \
         ${image}
     """
@@ -24,20 +24,26 @@ def call() {
     // Fail pipeline if CRITICAL vulnerabilities exist
     sh """
         trivy image \
+        --scanners vuln \
         --severity CRITICAL \
         --exit-code 1 \
+        --skip-version-check \
         --no-progress \
         ${image} || true
     """
 
     echo "Generating Docker SBOM..."
 
-    // Correct SBOM generation
+    // Docker CycloneDX SBOM
     sh """
         set +x
-        trivy sbom ${image} \
+        trivy image \
+        --scanners vuln \
         --format cyclonedx \
-        --output Docker_SBOM_Report.json
+        --output Docker_SBOM_Report.json \
+        --skip-version-check \
+        --no-progress \
+        ${image}
     """
 
     archiveArtifacts artifacts: 'Docker_SBOM_Report.json', fingerprint: true
