@@ -1,36 +1,34 @@
 def call() {
 
-    def pkg = getPackageInfo()
-
     echo "Uploading SBOMs to Dependency-Track..."
 
     withCredentials([string(credentialsId: 'dep', variable: "DEP_API_KEY")]) {
 
-        //  Upload Application SBOM
+        // Upload Application SBOM
         dependencyTrackPublisher(
-            artifact: "${env.WORKSPACE}/build/reports/bom.xml",
-            projectName: pkg.NAME,
-            projectVersion: pkg.VERSION,
+            artifact: "build/reports/bom.xml",
+            projectName: env.ARTIFACT_NAME,
+            projectVersion: env.ARTIFACT_VERSION,
             synchronous: true,
             autoCreateProjects: true,
             dependencyTrackApiKey: DEP_API_KEY,
             projectProperties: [
-                group: pkg.GROUP,
-                tags: ['frontend', 'application']
+                group: env.ARTIFACT_GROUP,
+                tags: ['backend', env.ARTIFACT_NAME, 'application']
             ]
         )
 
-        // Upload Docker Image SBOM
+        // Upload Docker SBOM
         dependencyTrackPublisher(
-            artifact: "${env.WORKSPACE}/Docker_SBOM_Report.json",
-            projectName: "${pkg.NAME}-image",
-            projectVersion: pkg.VERSION,
+            artifact: "Docker_SBOM_Report.json",
+            projectName: "${env.ARTIFACT_NAME}-image",
+            projectVersion: env.ARTIFACT_VERSION,
             synchronous: true,
             autoCreateProjects: true,
             dependencyTrackApiKey: DEP_API_KEY,
             projectProperties: [
-                group: pkg.GROUP,
-                tags: ['frontend', 'docker']
+                group: env.ARTIFACT_GROUP,
+                tags: ['backend', env.ARTIFACT_NAME, 'docker']
             ]
         )
     }
