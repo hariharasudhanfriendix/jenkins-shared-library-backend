@@ -8,7 +8,7 @@ def call() {
 
         //  Upload Application SBOM
         dependencyTrackPublisher(
-            artifact: "${env.WORKSPACE}/app-sbom.json",
+            artifact: "${env.WORKSPACE}/build/reports/bom.xml",
             projectName: pkg.NAME,
             projectVersion: pkg.VERSION,
             synchronous: true,
