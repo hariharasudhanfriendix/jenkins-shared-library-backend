@@ -6,10 +6,11 @@ def call() {
 
     echo "Scanning Docker Image: ${image}"
 
-    // Generate vulnerability report
+    // Vulnerability report
     sh """
         set +x
         trivy image \
+        --scanners vuln \
         --severity HIGH,CRITICAL \
         --format json \
         --output Trivy_Vulnerability_Report.json \
@@ -19,7 +20,8 @@ def call() {
 
     archiveArtifacts artifacts: 'Trivy_Vulnerability_Report.json', fingerprint: true
 
-    // Fail pipeline if critical vulnerabilities exist
+
+    // Fail pipeline if CRITICAL vulnerabilities exist
     sh """
         trivy image \
         --severity CRITICAL \
@@ -30,13 +32,12 @@ def call() {
 
     echo "Generating Docker SBOM..."
 
-    // Generate CycloneDX SBOM
+    // Correct SBOM generation
     sh """
-        trivy image \
+        set +x
+        trivy sbom ${image} \
         --format cyclonedx \
-        --output Docker_SBOM_Report.json \
-        --no-progress \
-        ${image}
+        --output Docker_SBOM_Report.json
     """
 
     archiveArtifacts artifacts: 'Docker_SBOM_Report.json', fingerprint: true
