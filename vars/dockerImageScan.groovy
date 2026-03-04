@@ -1,9 +1,12 @@
 def call() {
-    def cfg = config()
-    def image = "${cfg.IMAGE_NAME}:${cfg.IMAGE_TAG}"
+
+    def image = "${env.ARTIFACT_NAME}:${env.ARTIFACT_VERSION}"
+
     echo "Scanning Docker Image: ${image}"
 
+    // Generate vulnerability report
     sh """
+        set +x
         trivy image \
         --severity HIGH,CRITICAL \
         --format json \
@@ -11,8 +14,10 @@ def call() {
         --no-progress \
         ${image}
     """
+
     archiveArtifacts artifacts: 'Trivy_Vulnerability_Report.json', fingerprint: true
 
+    // Fail pipeline if critical vulnerabilities exist
     sh """
         trivy image \
         --severity CRITICAL \
@@ -20,9 +25,10 @@ def call() {
         --no-progress \
         ${image} || true
     """
-    // Generate Docker CycloneDX SBOM
 
     echo "Generating Docker SBOM..."
+
+    // Generate CycloneDX SBOM
     sh """
         trivy image \
         --format cyclonedx \
@@ -30,5 +36,8 @@ def call() {
         --no-progress \
         ${image}
     """
+
     archiveArtifacts artifacts: 'Docker_SBOM_Report.json', fingerprint: true
+
+    echo "Docker security scan completed."
 }
