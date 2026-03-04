@@ -74,6 +74,11 @@ pipeline {
             steps {
                 manualApproval()
             }
+        }
+        stage('Docker Build & Push') {
+            steps {
+                dockerBuildPush()
+            }
         }        
     }
 }
