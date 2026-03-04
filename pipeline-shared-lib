@@ -16,8 +16,6 @@ pipeline {
                 script {
                     def cfg = config()
 
-                    echo "IMAGE_NAME           : ${cfg.IMAGE_NAME}"
-                    echo "IMAGE_TAG            : ${cfg.IMAGE_TAG}"
                     echo "NEXUS_URL            : ${cfg.NEXUS_URL}"
                     echo "NEXUS_REPO           : ${cfg.NEXUS_REPO}"
                     echo "BUILD_ARTIFACT_REPO  : ${cfg.BUILD_ARTIFACT_REPO}"
