@@ -36,15 +36,11 @@ def call() {
 
     // CycloneDX SBOM (DependencyTrack compatible)
     sh """
-        set +x
         trivy image \
-        --scanners vuln \
-        --pkg-types os,library \
-        --format cyclonedx \
-        --output Docker_SBOM_Report.json \
-        --skip-version-check \
-        --no-progress \
-        ${image}
+            --format cyclonedx \
+            --scanners vuln,license \
+            --output Docker_SBOM_Report.json \
+            ${image}
     """
 
     archiveArtifacts artifacts: 'Docker_SBOM_Report.json', fingerprint: true
