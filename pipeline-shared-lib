@@ -23,7 +23,8 @@ pipeline {
                     echo "BUILD_ARTIFACT_REPO  : ${cfg.BUILD_ARTIFACT_REPO}"
                     echo "PROJECT_KEY          : ${cfg.PROJECT_KEY}"
                     echo "GIT_URL              : ${cfg.GIT_URL}"
-                    echo "GIT_BRANCH           : ${cfg.GIT_BRANCH}"
+                    echo "GIT_BRANCH           : ${cfg.GIT_BRANCH}"   
+                    echo "DOCKER_REGISTRY      : ${cfg.DOCKER_REGISTRY}"
                 }
             }
         }
