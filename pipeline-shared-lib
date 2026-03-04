@@ -82,6 +82,11 @@ pipeline {
             steps {
                 dockerImageScan()
             }
+        }
+        stage('OSS - DependencyTrack') {
+            steps {
+                dependencyTrackScan()
+            }
         }        
     }
 }
