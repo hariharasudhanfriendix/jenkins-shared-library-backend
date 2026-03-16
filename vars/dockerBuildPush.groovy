@@ -1,6 +1,5 @@
 def call() {
 
-```
 def cfg = config()
 def repoName  = env.ARTIFACT_NAME
 def imageTag  = env.ARTIFACT_VERSION
@@ -59,6 +58,6 @@ withCredentials([usernamePassword(
 
     echo "Docker image pushed successfully: ${imageName}"
 }
-```
+
 
 }
