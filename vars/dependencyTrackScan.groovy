@@ -1,6 +1,5 @@
 def call() {
 
-```
 def cfg = config()
 
 echo "Uploading SBOMs to Dependency-Track..."
@@ -37,6 +36,6 @@ withCredentials([string(credentialsId: cfg.DEPENDENCY_TRACK_API_KEY, variable: "
 }
 
 echo "Dependency-Track SBOM upload completed."
-```
+
 
 }
