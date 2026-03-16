@@ -1,15 +1,15 @@
-def call() {
+def call(config) {
 
-    def scannerHome = tool 'SonarQubeScanner'
-    def javaHome = tool name: 'java-17', type: 'jdk'
+    def scannerHome = tool config.SONAR_SCANNER
+    def javaHome = tool name: config.SONAR_JDK, type: 'jdk'
 
-    withSonarQubeEnv('Sonarqube') {
+    withSonarQubeEnv(config.SONAR_SERVER) {
         sh """
             export JAVA_HOME=${javaHome}
             export PATH=\$JAVA_HOME/bin:\$PATH
 
             ${scannerHome}/bin/sonar-scanner \
-            -Dsonar.projectKey=${env.ARTIFACT_NAME} \
+            -Dsonar.projectKey=${config.PROJECT_KEY} \
             -Dsonar.sources=src \
             -Dsonar.java.binaries=.
         """
