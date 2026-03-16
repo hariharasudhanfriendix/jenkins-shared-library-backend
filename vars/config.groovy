@@ -8,5 +8,10 @@ def call() {
         BUILD_ARTIFACT_REPO : params.BUILD_ARTIFACT_REPO,
         DOCKER_REGISTRY : params.DOCKER_REGISTRY
 
+        // SonarQube configs
+        SONAR_SERVER : 'Sonarqube',
+        SONAR_SCANNER: 'SonarQubeScanner',
+        SONAR_JDK    : 'java-17'
+
     ]
 }
