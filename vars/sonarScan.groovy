@@ -1,4 +1,4 @@
-def call(config) {
+def call() {
     
     def cfg = config()
     def scannerHome = tool config.SONAR_SCANNER
