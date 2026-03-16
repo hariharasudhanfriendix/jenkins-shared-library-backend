@@ -9,7 +9,7 @@ def call() {
         "build/libs/${env.JAR_FILE_NAME}"    
 
     withCredentials([usernamePassword(
-        credentialsId: 'nexus31',
+        credentialsId: cfg.NEXUS_CREDENTIAL_ID,
         usernameVariable: 'NEXUS_USER',
         passwordVariable: 'NEXUS_PASS'
     )]) {
