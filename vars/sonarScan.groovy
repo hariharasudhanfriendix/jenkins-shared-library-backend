@@ -1,5 +1,6 @@
 def call(config) {
-
+    
+    def cfg = config()
     def scannerHome = tool config.SONAR_SCANNER
     def javaHome = tool name: config.SONAR_JDK, type: 'jdk'
 
