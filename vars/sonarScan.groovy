@@ -1,8 +1,9 @@
 def call() {
-    
+
     def cfg = config()
-    def scannerHome = tool config.SONAR_SCANNER
-    def javaHome = tool name: config.SONAR_JDK, type: 'jdk'
+
+    def scannerHome = tool cfg.SONAR_SCANNER
+    def javaHome = tool name: cfg.SONAR_JDK, type: 'jdk'
 
     withSonarQubeEnv(cfg.SONAR_SERVER) {
         sh """
