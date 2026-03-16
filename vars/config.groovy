@@ -13,6 +13,7 @@ def call() {
 
         // credentials
         NEXUS_CREDENTIAL_ID : 'nexus31',
-        DOCKER_LOGIN_CREDS  : 'docker-hub-creds'
+        DOCKER_LOGIN_CREDS  : 'docker-hub-creds',
+        DEPENDENCY_TRACK_API_KEY : 'dep'
     ]
 }
