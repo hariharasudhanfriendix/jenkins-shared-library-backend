@@ -13,5 +13,8 @@ def call() {
         SONAR_SCANNER: 'SonarQubeScanner',
         SONAR_JDK    : 'java-17'
 
+        // credentials
+        NEXUS_CREDENTIAL_ID : 'nexus31'
+
     ]
 }
