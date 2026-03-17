@@ -49,34 +49,17 @@ withCredentials([usernamePassword(
             ${image}
     """
 
-    // 4. REMOVE LICENSE FIELD (Fix for Dependency-Track)
+    echo "Cleaning SBOM (removing licenses for Dependency-Track)..."
+
+    // 4. FIX SBOM using jq (no Python issues)
     sh '''
-python3 << 'EOF'
-import json
-
-data = json.load(open('Docker_SBOM_Report.json'))
-
-removed = 0
-
-for comp in data.get('components', []):
-if 'licenses' in comp:
-del comp['licenses']
-removed += 1
-
-json.dump(data, open('Docker_SBOM_Report.json', 'w'), indent=2)
-
-print("Removed licenses from {} components".format(removed))
-EOF
-'''
-
-
+        jq '(.components[] | del(.licenses))' Docker_SBOM_Report.json > tmp.json && mv tmp.json Docker_SBOM_Report.json
+    '''
 }
 
-
-// 5. Archive SBOM
+// 5. Archive cleaned SBOM
 archiveArtifacts artifacts: 'Docker_SBOM_Report.json', fingerprint: true
 
 echo "Docker security scan completed."
-
 
 }
