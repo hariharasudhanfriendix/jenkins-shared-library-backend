@@ -12,8 +12,8 @@ def call() {
         SONAR_JDK    : 'java-17',
 
         // credentials
-        NEXUS_CREDENTIAL_ID : 'nexus31',
-        DOCKER_LOGIN_CREDS  : 'docker-hub-creds',
+        NEXUS_CREDENTIAL_ID : 'Nexus',
+        DOCKER_LOGIN_CREDS  : 'Docker',
         DEPENDENCY_TRACK_API_KEY : 'dep'
     ]
 }
