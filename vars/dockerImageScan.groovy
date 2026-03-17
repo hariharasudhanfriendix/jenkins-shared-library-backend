@@ -51,8 +51,7 @@ withCredentials([usernamePassword(
 
     // 4. REMOVE LICENSE FIELD (Fix for Dependency-Track)
     sh '''
-        python3 << 'EOF'
-
+python3 << 'EOF'
 import json
 
 with open('Docker_SBOM_Report.json') as f:
@@ -68,9 +67,10 @@ removed += 1
 with open('Docker_SBOM_Report.json', 'w') as f:
 json.dump(data, f, indent=2)
 
-print(f"Removed licenses from {removed} components")
+print("Removed licenses from {} components".format(removed))
 EOF
 '''
+
 }
 
 
