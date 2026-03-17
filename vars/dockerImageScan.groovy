@@ -53,8 +53,8 @@ withCredentials([usernamePassword(
 
     // 4. FIX SBOM using jq (no Python issues)
     sh '''
-        jq '(.components[] | del(.licenses))' Docker_SBOM_Report.json > tmp.json && mv tmp.json Docker_SBOM_Report.json
-    '''
+        jq '(.components[] |= del(.licenses))' Docker_SBOM_Report.json > tmp.json && mv tmp.json Docker_SBOM_Report.json
+       '''
 }
 
 // 5. Archive cleaned SBOM
