@@ -43,7 +43,7 @@ def call() {
         sh """
             trivy image \
                 --format cyclonedx \
-                --scanners vuln,license \
+                --scanners vuln \
                 --output Docker_SBOM_Report.json \
                 ${image}
         """
