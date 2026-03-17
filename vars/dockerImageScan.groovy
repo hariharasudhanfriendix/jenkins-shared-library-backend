@@ -54,8 +54,7 @@ withCredentials([usernamePassword(
 python3 << 'EOF'
 import json
 
-with open('Docker_SBOM_Report.json') as f:
-data = json.load(f)
+data = json.load(open('Docker_SBOM_Report.json'))
 
 removed = 0
 
@@ -64,12 +63,12 @@ if 'licenses' in comp:
 del comp['licenses']
 removed += 1
 
-with open('Docker_SBOM_Report.json', 'w') as f:
-json.dump(data, f, indent=2)
+json.dump(data, open('Docker_SBOM_Report.json', 'w'), indent=2)
 
 print("Removed licenses from {} components".format(removed))
 EOF
 '''
+
 
 }
 
