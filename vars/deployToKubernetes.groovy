@@ -4,7 +4,7 @@ def call() {
 
     def namespace    = cfg.K8S_NAMESPACE
     def image = env.DOCKER_IMAGE
-    def artifactId   = env.ARTIFACT_ID
+    def artifactId   = env.ARTIFACT_NAME
     def manifestFile = "${env.WORKSPACE}/${artifactId}.yml"
 
     echo "Manifest : ${manifestFile}"
