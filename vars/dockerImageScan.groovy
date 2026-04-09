@@ -61,7 +61,7 @@ def call() {
     sh '''
         jq '(.components[] |= del(.licenses))' Docker_SBOM_Report.json > tmp.json && mv tmp.json Docker_SBOM_Report.json
        '''
-}
+
 
     // 5. Archive cleaned SBOM
     archiveArtifacts artifacts: 'Docker_SBOM_Report.json', fingerprint: true
@@ -72,3 +72,4 @@ def call() {
     // 6. Remove local image AFTER scan to free disk space
     sh "docker rmi ${image} || true"
 
+}
