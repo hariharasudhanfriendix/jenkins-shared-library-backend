@@ -14,6 +14,7 @@ def call() {
             ]) {
                 sh """
                     ./gradlew clean build --refresh-dependencies -x test
+                    ./gradlew cyclonedxBom
                 """
             }
         }
