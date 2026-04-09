@@ -66,7 +66,7 @@ def call() {
             // ── kubectl set image ─────────────────────────────────────────
             sh """
                 kubectl set image deployment/${artifactId} \
-                    ${pkg.NAME}=${rollbackImage} \
+                    ${artifactId}=${rollbackImage} \
                     -n ${namespace} \
                     --kubeconfig=\$KUBECONFIG_FILE
             """
