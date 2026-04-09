@@ -1,7 +1,7 @@
 def call() {
 
     def cfg = config()
-    def artifactId   = env.ARTIFACT_ID
+    def artifactId   = env.ARTIFACT_NAME
 
     if (!params.ROLLBACK_BUILD?.trim()) {
         error "ROLLBACK_BUILD is empty. Please enter the build number to rollback to."
