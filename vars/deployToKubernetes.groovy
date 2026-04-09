@@ -20,7 +20,7 @@ def call() {
         ).trim()
 
         if (exists != 'yes') {
-            error "${pkg.NAME}.yml not found in repo root.\nMake sure '${pkg.NAME}.yml' is committed to the repository."
+            error "${artifactId}.yml not found in repo root.\nMake sure '${artifactId}.yml' is committed to the repository."
         }
 
         // ── Step 2: Show current image line before update ─────────────────
@@ -42,11 +42,11 @@ def call() {
                 -n ${namespace} \
                 --kubeconfig=\$KUBECONFIG_FILE
         """
-        echo "Applied: ${pkg.NAME} → ${image}"
+        echo "Applied: ${artifactId} → ${image}"
 
         // ── Step 6: Wait for rollout ──────────────────────────────────────
         sh """
-            kubectl rollout status deployment/${pkg.NAME} \
+            kubectl rollout status deployment/${artifactId} \
                 -n ${namespace} \
                 --kubeconfig=\$KUBECONFIG_FILE \
                 --timeout=180s
@@ -57,7 +57,7 @@ def call() {
         sh """
             kubectl get pods \
                 -n ${namespace} \
-                -l app=${pkg.NAME} \
+                -l app=${artifactId} \
                 --kubeconfig=\$KUBECONFIG_FILE
         """
     }
