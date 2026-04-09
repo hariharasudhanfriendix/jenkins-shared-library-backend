@@ -1,14 +1,20 @@
 def call() {
 
-def cfg = config()
+    def image = env.DOCKER_IMAGE
 
-withCredentials([usernamePassword(
-    credentialsId: cfg.DOCKER_LOGIN_CREDS,
-    usernameVariable: 'DOCKER_USER',
-    passwordVariable: 'DOCKER_PASS'
-)]) {
+    if (!image) {
+        error "DOCKER_IMAGE not found. Build stage may have failed."
+    }
 
-    def image = "${DOCKER_USER}/${env.ARTIFACT_NAME}:${env.ARTIFACT_VERSION}"
+    echo "Checking if image exists locally: ${image}"
+
+    // ❗ Fail immediately if image is not present locally
+    sh """
+        docker image inspect ${image} > /dev/null 2>&1 || {
+            echo "ERROR: Image not found locally: ${image}"
+            exit 1
+        }
+    """
 
     echo "Scanning Docker Image: ${image}"
 
@@ -57,9 +63,13 @@ withCredentials([usernamePassword(
        '''
 }
 
-// 5. Archive cleaned SBOM
-archiveArtifacts artifacts: 'Docker_SBOM_Report.json', fingerprint: true
+    // 5. Archive cleaned SBOM
+    archiveArtifacts artifacts: 'Docker_SBOM_Report.json', fingerprint: true
 
-echo "Docker security scan completed."
+    echo "Docker security scan completed."
+
+
+    // 6. Remove local image AFTER scan to free disk space
+    sh "docker rmi ${image} || true"
 
 }
