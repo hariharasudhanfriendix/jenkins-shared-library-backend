@@ -72,4 +72,3 @@ def call() {
     // 6. Remove local image AFTER scan to free disk space
     sh "docker rmi ${image} || true"
 
-}
