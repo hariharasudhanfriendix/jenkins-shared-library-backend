@@ -17,6 +17,8 @@ pipeline {
         stage('Rollback') {
             when { expression { return params.ROLLBACK == true } }
             steps {
+                checkoutCode()
+                extractArtifactDetails()
                 rollback()
             }
         }
