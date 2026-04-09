@@ -3,71 +3,108 @@
 pipeline {
     agent { label 'master' }
 
+
+    // ── Parameters ──────────────────────────────────────────────────────────────
+    parameters {
+        booleanParam(name: 'ROLLBACK',       defaultValue: false, description: 'Tick to perform rollback only — skips all build stages')
+        string(name:  'ROLLBACK_BUILD',      defaultValue: '',    description: 'Build number to rollback to (must be one of the last 5 tags e.g. 30)')
+    }
+
     stages {
 
+        // ── ROLLBACK — runs ONLY when ROLLBACK=true, skips all other stages ────
+
+        stage('Rollback') {
+            when { expression { return params.ROLLBACK == true } }
+            steps {
+                rollback()
+            }
+        }
+
+        // ── All stages below skipped when ROLLBACK=true ─────────────────────────
+
+
         stage('Clean Workspace') {
+            when { expression { return params.ROLLBACK == false } }
             steps {
                 deleteDir()
             }
         }
 
         stage('Checkout') {
+            when { expression { return params.ROLLBACK == false } }
             steps {
                 checkoutCode()
             }
         }
 
         stage('Build') {
+            when { expression { return params.ROLLBACK == false } }
             steps {
                 gradleBuild()
             }
         }
 
         stage('Extract Artifact Details') {
+            when { expression { return params.ROLLBACK == false } }
             steps {
                 extractArtifactDetails()
             }
         }
 
         stage('SonarScan') {
+            when { expression { return params.ROLLBACK == false } }
             steps {
                 sonarScan()
             }
         }
         
         stage('publishToNexus') {
+            when { expression { return params.ROLLBACK == false } }
             steps {
                 publishToNexus()
             }
         }
         stage('Build Report') {
+            when { expression { return params.ROLLBACK == false } }
             steps {
                 buildReport()
             }
         }
         
         stage('Commit Report') {
+            when { expression { return params.ROLLBACK == false } }
             steps {
                 commitReport()
             }
         }
 
         stage('Manual Approval') {
+            when { expression { return params.ROLLBACK == false } }
             steps {
                 manualApproval()
             }
         }
         stage('Docker Build & Push') {
+            when { expression { return params.ROLLBACK == false } }
             steps {
                 dockerBuildPush()
             }
         }
         stage('Docker Scan') {
+            when { expression { return params.ROLLBACK == false } }
             steps {
                 dockerImageScan()
             }
         }
+        stage('Deploy to Kubernetes') {
+            when { expression { return params.ROLLBACK == false } }
+            steps {
+                deployToKubernetes()
+            }
+        }
         stage('OSS - DependencyTrack') {
+            when { expression { return params.ROLLBACK == false } }
             steps {
                 dependencyTrackScan()
             }
