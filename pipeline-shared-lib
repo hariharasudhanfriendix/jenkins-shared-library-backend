@@ -17,7 +17,6 @@ pipeline {
         stage('Rollback') {
             when { expression { return params.ROLLBACK == true } }
             steps {
-                deleteDir()
                 checkoutCode()
                 gradleBuild()
                 extractArtifactDetails()
