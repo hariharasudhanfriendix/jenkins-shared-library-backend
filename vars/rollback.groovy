@@ -17,7 +17,7 @@ def call() {
     )]) {
 
         def rollbackTag   = params.ROLLBACK_BUILD.trim()
-        def rollbackImage = "\${DOCKER_USER}/${artifactId}:${rollbackTag}" 
+        def rollbackImage = "${DOCKER_USER}/${artifactId}:${rollbackTag}" 
         def namespace     = cfg.K8S_NAMESPACE
 
         withCredentials([file(credentialsId: cfg.KUBECONFIG_FILE, variable: 'KUBECONFIG_FILE')]) {
